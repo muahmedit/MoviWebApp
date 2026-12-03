@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Users - MovieApp{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Users</h1>
+
+{% if users %}
+    <div class="user-cards">
+        {% for user in users %}
+            <div class="user-card">
+                <h2 class="user-name">{{ user.name }}</h2>
+                <a href="{{ url_for('get_movies', user_id=user.id) }}" class="btn-blue">View Movies</a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="empty-msg">No users yet. Add one below.</p>
+{% endif %}
+
+<section class="add-user-card">
+    <h2>Add New User</h2>
+    <form action="{{ url_for('create_user') }}" method="post" class="add-user-form">
+        <input type="text" name="name" placeholder="User name" required>
+        <button type="submit" class="btn-blue">Add User</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.name }}'s Favorite Movies - MovieApp{% endblock %}
+
+{% block content %}
+<div class="movies-header">
+    <h1 class="page-title">{{ user.name }}'s Favorite Movies</h1>
+    <a href="{{ url_for('index') }}" class="btn-secondary">← Back to Users</a>
+</div>
+
+<section class="card-box add-movie-box">
+    <h2>Add a Movie</h2>
+    <form action="{{ url_for('add_movie', user_id=user.id) }}" method="post" class="add-user-form">
+        <input type="text" name="title" placeholder="Enter movie title (e.g., Inception)..." required>
+        <button type="submit" class="btn-blue">Add Movie</button>
+    </form>
+</section>
+
+{% if movies %}
+    <div class="movie-grid">
+        {% for movie in movies %}
+            <div class="movie-card">
+                {% if movie.poster_url %}
+                    <img src="{{ movie.poster_url }}" alt="{{ movie.name }} poster" class="movie-poster">
+                {% else %}
+                    <div class="no-poster">No Poster</div>
+                {% endif %}
+
+                <div class="movie-info">
+                    <h3 class="movie-title">{{ movie.name }}</h3>
+                    <p class="movie-meta"><strong>Director:</strong> {{ movie.director or 'Unknown' }}</p>
+                    <p class="movie-meta"><strong>Year:</strong> {{ movie.year or 'N/A' }}</p>
+
+                    <form action="{{ url_for('update_movie', user_id=user.id, movie_id=movie.id) }}" method="post" class="movie-update-form">
+                        <input type="text" name="new_title" value="{{ movie.name }}" required>
+                        <button type="submit" class="btn-blue btn-sm">Update</button>
+                    </form>
+
+                    <form action="{{ url_for('delete_movie', user_id=user.id, movie_id=movie.id) }}" method="post" class="movie-delete-form">
+                        <button type="submit" class="btn-danger btn-sm">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="empty-msg">No favorite movies added yet. Search and add one above!</p>
+{% endif %}
+{% endblock %}
